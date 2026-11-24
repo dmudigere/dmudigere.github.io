@@ -1,8 +1,8 @@
 // Auto-updated weekly by .github/workflows/citations.yml. Safe to edit by hand.
 window.CITATIONS = {
- "updated": "2026-11-16",
+ "updated": "2026-11-24",
  "source": "Google Scholar via SerpApi",
- "total": 12579,
+ "total": 12630,
  "h_index": 35,
  "i10_index": 59,
  "years": [
@@ -56,11 +56,11 @@ window.CITATIONS = {
   ],
   [
    2025,
-   1989
+   1985
   ],
   [
    2026,
-   2004
+   2058
   ]
  ]
 };
