@@ -44,7 +44,7 @@ h1{font-family:var(--display);font-weight:var(--dw);text-wrap:balance;font-size:
 .contact{font:12.5px var(--mono);color:var(--bink2);margin-top:12px}.contact b{color:var(--bink);font-weight:500}
 .pv{display:flex;flex-direction:column;gap:10px}
 .photo{flex:1;min-height:280px;border-radius:6px;border:1px solid var(--brule);position:relative;overflow:hidden;background:linear-gradient(180deg,#d4dad8 0%,#a9b4b1 38%,#62716c 62%,#2b3833 82%,#1c2622 100%)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 85%}
 .photo span{position:absolute;left:12px;bottom:10px;font:11px var(--mono);color:rgba(255,255,255,.75)}
 main .in{padding-top:40px;padding-bottom:20px}
 .lp{background:var(--card);border:1px solid var(--rule);border-radius:12px}
@@ -155,7 +155,7 @@ button.yl:hover,button.yl:focus-visible{color:var(--accent)}button.yl:focus-visi
 </aside>
 </div>
 
-<div class="ph"><h2>Publications, preprints and blogs</h2><span class="cnt" id="cnt"></span><button class="btn" id="xall" type="button"></button><span style="flex:1"></span><input class="q" id="q" type="search" placeholder="Filter by topic, venue, year" aria-label="Filter publications"><span class="seg" id="pseg"></span></div>
+<div class="ph"><h2>Publications, talks and patents</h2><span class="cnt" id="cnt"></span><button class="btn" id="xall" type="button"></button><span style="flex:1"></span><input class="q" id="q" type="search" placeholder="Filter by topic, venue, year" aria-label="Filter publications"><span class="seg" id="pseg"></span></div>
 <div id="pubs"></div>
 
 <section class="off">
@@ -192,7 +192,7 @@ function authors(a){
   if(p.length>7){o=p.slice(0,4);if(i>=4)o.push("…",p[i]);o.push("et al.")}else if(etal)o=p.concat(["et al."]);
   return o.map(function(x){return x==="…"||x==="et al."?x:(x.indexOf(ME)>=0?"<u>D. Mudigere</u>":esc(ini(x)))}).join(", ")}
  return p.concat(etal?["et al."]:[]).map(function(x){return x.indexOf(ME)>=0?"<u>"+esc(x)+"</u>":esc(x)}).join(", ")+esc(tail)}
-function item(e){var kb=e[4]==="blog"?'<span class="bd">Blog</span>':e[4]==="talk"?'<span class="bd">Talk</span>':"";
+function item(e){var kb=e[4]==="blog"?'<span class="bd">Blog</span>':e[4]==="talk"?'<span class="bd">Talk</span>':e[4]==="patent"?'<span class="bd">Patent</span>':"";
  var links=(e[5]||[]).map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+"</a>"}).join("");
  return '<li><div class="ti">'+esc(e[1])+kb+"</div>"+(e[2]?'<div class="au">'+authors(e[2])+"</div>":"")+'<div class="ve"><span>'+esc(e[3])+"</span>"+links+"</div></li>"}
 function feed(){document.getElementById("feed").innerHTML=L.slice(0,3).map(function(x){return '<a class="row" href="'+esc(x[3])+'"><span class="rd">'+fd(x[0])+'</span><span><span class="rt">'+esc(x[1])+'</span><span class="rx">'+esc(x[2])+'</span></span><span class="ra">↗</span></a>'}).join("")}
@@ -211,7 +211,7 @@ function pubs(){
  Array.prototype.forEach.call(document.querySelectorAll("#pubs button.yl"),function(b){b.onclick=function(){var y=+b.dataset.y;S.op[y]=!open(y);pubs()}});
  var allOpen=allY.every(open),xb=document.getElementById("xall");xb.textContent=allOpen?"Collapse older":"Expand all";xb.style.display=q?"none":"";
  xb.onclick=function(){S.op={};if(!allOpen)allY.forEach(function(y){S.op[y]=true});pubs()};
- var seg=document.getElementById("pseg");seg.innerHTML=[["all","All"],["paper","Papers"],["blog","Blogs"],["talk","Talks"]].map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(S.pt===o[0]?"on":"")+'">'+o[1]+"</button>"}).join("");
+ var seg=document.getElementById("pseg");seg.innerHTML=[["all","All"],["paper","Papers"],["blog","Blogs"],["talk","Talks"],["patent","Patents"]].map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(S.pt===o[0]?"on":"")+'">'+o[1]+"</button>"}).join("");
  Array.prototype.forEach.call(seg.querySelectorAll("button"),function(b){b.onclick=function(){S.pt=b.dataset.v;pubs()}});
  document.getElementById("aub").textContent="Authors: "+(S.au==="concise"?"Concise":"Full")}
 document.getElementById("aub").onclick=function(){S.au=S.au==="concise"?"full":"concise";try{localStorage.setItem("au",S.au)}catch(e){}pubs()};
