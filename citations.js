@@ -1,9 +1,9 @@
 // Auto-updated weekly by .github/workflows/citations.yml. Safe to edit by hand.
 window.CITATIONS = {
- "updated": "2026-11-24",
+ "updated": "2026-12-01",
  "source": "Google Scholar via SerpApi",
- "total": 12630,
- "h_index": 35,
+ "total": 12662,
+ "h_index": 34,
  "i10_index": 59,
  "years": [
   [
@@ -32,35 +32,35 @@ window.CITATIONS = {
   ],
   [
    2019,
-   641
+   642
   ],
   [
    2020,
-   934
+   932
   ],
   [
    2021,
-   1232
+   1235
   ],
   [
    2022,
-   1425
+   1426
   ],
   [
    2023,
-   1617
+   1620
   ],
   [
    2024,
-   1774
+   1781
   ],
   [
    2025,
-   1985
+   1986
   ],
   [
    2026,
-   2058
+   2074
   ]
  ]
 };
